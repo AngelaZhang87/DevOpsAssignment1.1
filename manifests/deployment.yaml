@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devopsassignment-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devopsassignment
+  template:
+    metadata:
+      labels:
+        app: devopsassignment
+    spec:
+      containers:
+      - name: devopsassignment
+        image: cs7504assignment2.azurecr.io/devopsassignment:v1
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: acr-auth
